@@ -1,0 +1,26 @@
+{
+  "name": "california-records-discord",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bot Discord i panel WWW dla społeczności California Records",
+  "scripts": {
+    "start:bot": "bun run src/bot/main.js",
+    "start:web": "bun run src/web/main.js",
+    "start": "bun run src/bot/main.js",
+    "dev:bot": "bun --watch src/bot/main.js",
+    "dev:web": "bun --watch src/web/main.js",
+    "register": "bun run src/scripts/register-commands.js",
+    "backup": "bun run src/scripts/backup.js",
+    "restore": "bun run src/scripts/restore.js",
+    "set-admin-password": "bun run src/scripts/set-admin-password.js",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@napi-rs/canvas": "^1.2.1",
+    "cookie-parser": "^1.4.7",
+    "discord.js": "^14.28.1",
+    "express": "^5.3.0"
+  }
+}

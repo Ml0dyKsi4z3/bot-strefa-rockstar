@@ -1,0 +1,27 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+
+# Runtime data, databases, logs and backups
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+backups/
+*.bak
+*-levele.json
+data/*.json
+
+# Local/editor/OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

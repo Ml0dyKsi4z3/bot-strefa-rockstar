@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0b0f" />
+  <title>Logowanie • California Records</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="auth-body">
+  <div class="auth-shell">
+    <section class="auth-brand">
+      <div class="auth-logo"><span class="brand-mark">CR</span><span>CALIFORNIA RECORDS</span></div>
+      <div class="auth-hero">
+        <h1>Twój serwer.<br /><em>Jedno centrum.</em></h1>
+        <p>Moderacja, społeczność, gry, zaproszenia i embed builder w jednym panelu. Zbudowany dla ekipy California Records — od Milanówka po zachodnie wybrzeże.</p>
+        <div class="auth-features">
+          <span>Moderacja i sprawy</span>
+          <span>Poziomy i rangi</span>
+          <span>Zaproszenia</span>
+          <span>Gry na kanale</span>
+          <span>Embed Builder</span>
+        </div>
+      </div>
+      <div class="auth-foot">California Records • Panel administracyjny</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <h2>Zaloguj się</h2>
+        <p>Dostęp do panelu mają wyłącznie administratorzy. Podaj login i hasło administratora panelu.</p>
+        <div id="auth-error" class="auth-error" role="alert"></div>
+        <form id="login-form" autocomplete="on" novalidate>
+          <div class="field">
+            <label for="login-username">Nazwa użytkownika</label>
+            <input id="login-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="64" autofocus />
+          </div>
+          <div class="field">
+            <label for="login-password">Hasło</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="512" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="login-submit">Zaloguj się</button>
+        </form>
+        <div class="auth-note">
+          Konto administratora konfiguruje się w pliku <code>.env</code> na serwerze (<code>PANEL_ADMIN_USERNAME</code> i <code>PANEL_ADMIN_PASSWORD</code>). Hasło jest przechowywane w bazie wyłącznie jako bezpieczny hash.
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

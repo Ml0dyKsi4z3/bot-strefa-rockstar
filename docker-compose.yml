@@ -1,0 +1,67 @@
+services:
+  bot:
+    build: .
+    image: california-records:latest
+    container_name: california-records-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATABASE_PATH: /app/data/bot.sqlite
+      BACKUP_DIR: /app/data/backups
+      LOG_DIR: /app/logs
+      BOT_INTERNAL_HOST: 0.0.0.0
+      BOT_INTERNAL_PORT: 3001
+      TZ: ${TZ:-Europe/Warsaw}
+    command: ["bun", "run", "src/bot/main.js"]
+    volumes:
+      - data:/app/data
+      - logs:/app/logs
+    networks:
+      - california_net
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:3001/healthz').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+
+  panel:
+    build: .
+    image: california-records:latest
+    container_name: california-records-panel
+    restart: unless-stopped
+    depends_on:
+      bot:
+        condition: service_started
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATABASE_PATH: /app/data/bot.sqlite
+      BACKUP_DIR: /app/data/backups
+      LOG_DIR: /app/logs
+      BOT_INTERNAL_URL: http://bot:3001
+      PANEL_PORT: 3000
+      TZ: ${TZ:-Europe/Warsaw}
+    command: ["bun", "run", "src/web/main.js"]
+    ports:
+      - "${PANEL_BIND:-127.0.0.1}:${PANEL_PORT:-3000}:3000"
+    volumes:
+      - data:/app/data
+      - logs:/app/logs
+    networks:
+      - california_net
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  data:
+  logs:
+
+networks:
+  california_net:
+    driver: bridge
